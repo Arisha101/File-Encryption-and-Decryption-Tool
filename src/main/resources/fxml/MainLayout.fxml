@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.encryptiontool.controllers.MainController"
+      styleClass="root-pane">
+
+    <!-- ── Custom Black Title Bar ── -->
+    <HBox fx:id="titleBar" styleClass="title-bar" alignment="CENTER_LEFT" spacing="10"
+          onMousePressed="#onTitleBarPressed" onMouseDragged="#onTitleBarDragged">
+        <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+            <image><Image url="@../images/logo_48.png"/></image>
+        </ImageView>
+        <Label text="File Encryption &amp; Decryption Tool" styleClass="title-bar-text"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="—" onAction="#minimizeWindow" styleClass="win-btn win-min"/>
+        <Button text="❐" onAction="#maximizeWindow" styleClass="win-btn win-max"/>
+        <Button text="✕" onAction="#closeWindow"    styleClass="win-btn win-close"/>
+    </HBox>
+
+    <!-- ── Main Body: Sidebar + Content ── -->
+    <HBox VBox.vgrow="ALWAYS">
+
+        <!-- Left Sidebar -->
+        <VBox styleClass="sidebar" minWidth="220" maxWidth="220">
+            <!-- Logo Area -->
+            <VBox styleClass="sidebar-logo-area" alignment="CENTER">
+                <fx:include source="LogoView.fxml"/>
+                <Label text="File Encryption &amp;" styleClass="sidebar-app-name"/>
+                <Label text="Decryption Tool" styleClass="sidebar-app-name"/>
+            </VBox>
+
+            <!-- Navigation -->
+            <VBox styleClass="sidebar-nav" VBox.vgrow="ALWAYS" spacing="4">
+                <Button fx:id="btnDashboard" text="📊  Dashboard" styleClass="nav-btn, nav-btn-active"
+                        maxWidth="Infinity" onAction="#showDashboard"/>
+                <Button fx:id="btnEncrypt" text="🔒  Encrypt" styleClass="nav-btn"
+                        maxWidth="Infinity" onAction="#showEncrypt"/>
+                <Button fx:id="btnDecrypt" text="🔓  Decrypt" styleClass="nav-btn"
+                        maxWidth="Infinity" onAction="#showDecrypt"/>
+                <Button fx:id="btnKeyManager" text="🗝  Key Management" styleClass="nav-btn"
+                        maxWidth="Infinity" onAction="#showKeyManager"/>
+                <Button fx:id="btnHistory" text="📋  History" styleClass="nav-btn"
+                        maxWidth="Infinity" onAction="#showHistory"/>
+                <Button fx:id="btnUserManual" text="📖  User Manual" styleClass="nav-btn"
+                        maxWidth="Infinity" onAction="#showUserManual"/>
+            </VBox>
+
+            <!-- Footer -->
+            <Label text="CSE215 — Spring 2026" styleClass="sidebar-footer"/>
+        </VBox>
+
+        <!-- Main Content -->
+        <VBox HBox.hgrow="ALWAYS" styleClass="main-content-area">
+            <!-- Top Bar -->
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="topBarTitle" text="File Encryption &amp; Decryption Tool" styleClass="topbar-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="clockLabel" styleClass="topbar-clock"/>
+            </HBox>
+
+            <!-- Content Area -->
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS" styleClass="content-area"/>
+        </VBox>
+
+    </HBox>
+</VBox>

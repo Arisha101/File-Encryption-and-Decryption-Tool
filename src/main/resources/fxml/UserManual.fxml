@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true"
+            styleClass="content-area">
+    <content>
+        <VBox spacing="20" styleClass="view-root">
+
+            <VBox styleClass="view-header" spacing="4">
+                <Label text="📖 User Manual" styleClass="view-title"/>
+                <Label text="Learn how to encrypt files, decrypt files, manage keys, and review activity history."
+                       styleClass="view-subtitle" wrapText="true"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="12">
+                <Label text="Before You Start" styleClass="card-title"/>
+                <Label text="Use AES when you want to protect files with a password. Use RSA when you want to encrypt with a public key and decrypt with the matching private key."
+                       styleClass="info-card-text" wrapText="true"/>
+                <Label text="Keep passwords and private keys safe. If you lose the original password or private key, the app cannot recover the encrypted file for you."
+                       styleClass="info-card-text" wrapText="true"/>
+            </VBox>
+
+            <HBox spacing="20">
+                <VBox styleClass="info-card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="AES" styleClass="info-card-title"/>
+                    <Label text="Best for personal files and password-based encryption. Choose a key size, enter a strong password, and use the same password later to decrypt."
+                           styleClass="info-card-text" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="info-card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="RSA" styleClass="info-card-title"/>
+                    <Label text="Best when working with public and private keys. Encrypt with the public key, then decrypt with the matching private key."
+                           styleClass="info-card-text" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="info-card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="History" styleClass="info-card-title"/>
+                    <Label text="Use History to review past encryption and decryption records, including file names, algorithms, dates, and results."
+                           styleClass="info-card-text" wrapText="true"/>
+                </VBox>
+            </HBox>
+
+            <VBox styleClass="card" spacing="12">
+                <Label text="How To Encrypt A File" styleClass="card-title"/>
+                <Label text="1. Open Encrypt from the left menu." styleClass="info-card-text" wrapText="true"/>
+                <Label text="2. Drag and drop your file into the upload area, or select Browse Files." styleClass="info-card-text" wrapText="true"/>
+                <Label text="3. Choose the encryption algorithm: AES or RSA." styleClass="info-card-text" wrapText="true"/>
+                <Label text="4. For AES, choose the key size, enter a password, and confirm it." styleClass="info-card-text" wrapText="true"/>
+                <Label text="5. For RSA, paste a public key or load one from Key Management." styleClass="info-card-text" wrapText="true"/>
+                <Label text="6. Select Encrypt Files and wait for the final status message." styleClass="info-card-text" wrapText="true"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="12">
+                <Label text="How To Decrypt A File" styleClass="card-title"/>
+                <Label text="1. Open Decrypt from the left menu." styleClass="info-card-text" wrapText="true"/>
+                <Label text="2. Add the encrypted file using the drop zone or Browse Files." styleClass="info-card-text" wrapText="true"/>
+                <Label text="3. Choose the same algorithm that was used during encryption." styleClass="info-card-text" wrapText="true"/>
+                <Label text="4. For AES, enter the original password exactly." styleClass="info-card-text" wrapText="true"/>
+                <Label text="5. For RSA, paste or load the matching private key." styleClass="info-card-text" wrapText="true"/>
+                <Label text="6. Select Decrypt Files and wait for the result." styleClass="info-card-text" wrapText="true"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="12">
+                <Label text="How To Use Key Management" styleClass="card-title"/>
+                <Label text="1. Open Key Management from the left menu." styleClass="info-card-text" wrapText="true"/>
+                <Label text="2. Enter a clear key name so you can recognize it later." styleClass="info-card-text" wrapText="true"/>
+                <Label text="3. Choose the algorithm and key size, then generate the key." styleClass="info-card-text" wrapText="true"/>
+                <Label text="4. Use the public key when encrypting with RSA." styleClass="info-card-text" wrapText="true"/>
+                <Label text="5. Use the private key when decrypting files made with the matching public key." styleClass="info-card-text" wrapText="true"/>
+                <Label text="6. You can also import an existing Base64 key and store it for later use." styleClass="info-card-text" wrapText="true"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="12">
+                <Label text="Helpful Tips" styleClass="card-title"/>
+                <Label text="Use strong passwords for AES. A longer password is safer than a short one." styleClass="info-card-text" wrapText="true"/>
+                <Label text="You may share an RSA public key, but keep the private key secret." styleClass="info-card-text" wrapText="true"/>
+                <Label text="If decryption fails, check that the correct algorithm, password, or private key was used." styleClass="info-card-text" wrapText="true"/>
+                <Label text="Review History when you need to confirm whether an encryption or decryption task completed successfully."
+                       styleClass="info-card-text" wrapText="true"/>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

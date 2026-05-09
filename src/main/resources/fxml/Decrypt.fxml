@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.encryptiontool.controllers.DecryptController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="content-area">
+<content>
+<VBox spacing="20" styleClass="view-root">
+
+    <Label text="🔓 Decrypt Files" styleClass="view-title"/>
+    <Label text="Select encrypted files to decrypt. You must provide the same password or key used for encryption." styleClass="view-subtitle"/>
+
+    <!-- Drop Zone -->
+    <VBox fx:id="dropZone" styleClass="drop-zone, drop-zone-decrypt" alignment="CENTER" spacing="8" minHeight="130">
+        <Label text="📂" styleClass="drop-icon"/>
+        <Label text="Drag &amp; Drop encrypted files here" styleClass="drop-text"/>
+        <Label text="or" styleClass="drop-or"/>
+        <Button text="Browse Files" styleClass="btn-browse" onAction="#browseFiles"/>
+    </VBox>
+
+    <!-- File List -->
+    <VBox styleClass="card" spacing="10">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Selected Files" styleClass="card-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Clear" styleClass="btn-small-danger" onAction="#clearFiles"/>
+        </HBox>
+        <ListView fx:id="fileList" styleClass="file-list" minHeight="80" maxHeight="150"/>
+    </VBox>
+
+    <!-- Options -->
+    <VBox styleClass="card" spacing="14">
+        <Label text="Decryption Settings" styleClass="card-title"/>
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Algorithm" styleClass="form-label"/>
+                <ComboBox fx:id="algorithmCombo" maxWidth="Infinity" styleClass="form-combo"/>
+            </VBox>
+        </HBox>
+
+        <!-- Password pane -->
+        <VBox fx:id="passwordPane" spacing="6">
+            <Label text="Password" styleClass="form-label"/>
+            <PasswordField fx:id="passwordField" promptText="Enter decryption password" styleClass="form-input"/>
+        </VBox>
+
+        <!-- RSA pane -->
+        <VBox fx:id="rsaPane" spacing="10" managed="false" visible="false">
+            <Label text="Private Key (Base64)" styleClass="form-label"/>
+            <TextArea fx:id="privateKeyArea" promptText="Paste RSA private key here, or load from Key Manager"
+                      styleClass="form-input" prefRowCount="3" wrapText="true"/>
+            <HBox spacing="10">
+                <Button text="Load from Key Manager" styleClass="btn-small" onAction="#loadPrivateKey"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Button text="🔓 Decrypt Files" styleClass="btn-secondary, btn-large" onAction="#decryptFiles"/>
+        <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+    </HBox>
+
+    <ProgressBar fx:id="progressBar" maxWidth="Infinity" styleClass="decrypt-progress" progress="0" visible="false"/>
+</VBox>
+</content>
+</ScrollPane>

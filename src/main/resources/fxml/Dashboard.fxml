@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.encryptiontool.controllers.DashboardController"
+      spacing="24" styleClass="view-root">
+
+    <!-- Header -->
+    <VBox styleClass="view-header" spacing="4">
+        <Label text="📊 Dashboard" styleClass="view-title"/>
+        <Label text="A desktop utility for encrypting and decrypting files using various cryptographic algorithms."
+               styleClass="view-subtitle" wrapText="true"/>
+    </VBox>
+
+    <!-- Stats Cards -->
+    <HBox spacing="20">
+        <VBox styleClass="stat-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="🔒" styleClass="stat-icon"/>
+            <Label fx:id="encryptedCount" text="0" styleClass="stat-number"/>
+            <Label text="Encrypted Files" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="🔓" styleClass="stat-icon"/>
+            <Label fx:id="decryptedCount" text="0" styleClass="stat-number"/>
+            <Label text="Decrypted Files" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="🗝" styleClass="stat-icon"/>
+            <Label fx:id="keyCount" text="0" styleClass="stat-number"/>
+            <Label text="Stored Keys" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+
+    <!-- Quick Actions -->
+    <VBox styleClass="card" spacing="16">
+        <Label text="Quick Actions" styleClass="card-title"/>
+        <HBox spacing="12">
+            <Button text="🔒 Encrypt a File" styleClass="action-btn, btn-primary" onAction="#goEncrypt"/>
+            <Button text="🔓 Decrypt a File" styleClass="action-btn, btn-secondary" onAction="#goDecrypt"/>
+            <Button text="🗝 Generate Key" styleClass="action-btn, btn-accent" onAction="#goKeyManager"/>
+        </HBox>
+    </VBox>
+
+    <!-- Info Cards -->
+    <HBox spacing="20">
+        <VBox styleClass="info-card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="🛡 AES Encryption" styleClass="info-card-title"/>
+            <Label text="Advanced Encryption Standard — symmetric-key block cipher. Supports 128, 192, and 256-bit keys. Fast and secure for file encryption."
+                   styleClass="info-card-text" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="info-card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="🔐 RSA Encryption" styleClass="info-card-title"/>
+            <Label text="Asymmetric public-key encryption. Uses a public key to encrypt and a private key to decrypt. Ideal for secure key exchange."
+                   styleClass="info-card-text" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="info-card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="📦 Batch Processing" styleClass="info-card-title"/>
+            <Label text="Encrypt or decrypt multiple files at once. All files are processed with the same algorithm and key/password settings."
+                   styleClass="info-card-text" wrapText="true"/>
+        </VBox>
+    </HBox>
+</VBox>

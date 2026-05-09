@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.encryptiontool.controllers.EncryptController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="content-area">
+<content>
+<VBox spacing="20" styleClass="view-root">
+
+    <Label text="🔒 Encrypt Files" styleClass="view-title"/>
+    <Label text="Select files to encrypt using AES or RSA algorithm." styleClass="view-subtitle"/>
+
+    <!-- Drop Zone -->
+    <VBox fx:id="dropZone" styleClass="drop-zone" alignment="CENTER" spacing="8" minHeight="130">
+        <Label text="📂" styleClass="drop-icon"/>
+        <Label text="Drag &amp; Drop files here" styleClass="drop-text"/>
+        <Label text="or" styleClass="drop-or"/>
+        <Button text="Browse Files" styleClass="btn-browse" onAction="#browseFiles"/>
+    </VBox>
+
+    <!-- File List -->
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Selected Files" styleClass="card-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Clear" styleClass="btn-small-danger" onAction="#clearFiles"/>
+        </HBox>
+        <ListView fx:id="fileList" styleClass="file-list" VBox.vgrow="ALWAYS" minHeight="100" maxHeight="180"/>
+    </VBox>
+
+    <!-- Options -->
+    <VBox styleClass="card" spacing="14">
+        <Label text="Encryption Settings" styleClass="card-title"/>
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Algorithm" styleClass="form-label"/>
+                <ComboBox fx:id="algorithmCombo" maxWidth="Infinity" styleClass="form-combo"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS" fx:id="keySizeBox">
+                <Label text="Key Size" styleClass="form-label"/>
+                <ComboBox fx:id="keySizeCombo" maxWidth="Infinity" styleClass="form-combo"/>
+            </VBox>
+        </HBox>
+
+        <!-- AES Password pane -->
+        <VBox fx:id="passwordPane" spacing="10">
+            <HBox spacing="20">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Password" styleClass="form-label"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter encryption password" styleClass="form-input"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Confirm Password" styleClass="form-label"/>
+                    <PasswordField fx:id="confirmPasswordField" promptText="Confirm password" styleClass="form-input"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- RSA Key pane -->
+        <VBox fx:id="rsaPane" spacing="10" managed="false" visible="false">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Public Key (Base64)" styleClass="form-label"/>
+                    <TextArea fx:id="publicKeyArea" promptText="Paste RSA public key here, or load from Key Manager"
+                              styleClass="form-input" prefRowCount="3" wrapText="true"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="10">
+                <Button text="Load from Key Manager" styleClass="btn-small" onAction="#loadPublicKey"/>
+                <Button text="Generate New RSA Pair" styleClass="btn-small-accent" onAction="#generateRSAPair"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Encrypt Button + Status -->
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Button text="🔒 Encrypt Files" styleClass="btn-primary, btn-large" onAction="#encryptFiles"/>
+        <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+    </HBox>
+
+    <!-- Progress -->
+    <ProgressBar fx:id="progressBar" maxWidth="Infinity" styleClass="encrypt-progress" progress="0" visible="false"/>
+</VBox>
+</content>
+</ScrollPane>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.encryptiontool.controllers.HistoryController"
+      spacing="20" styleClass="view-root">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="📋 History" styleClass="view-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🗑 Clear All" styleClass="btn-small-danger" onAction="#clearHistory"/>
+        <Button text="🔄 Refresh" styleClass="btn-small" onAction="#refresh"/>
+    </HBox>
+    <Label text="A log of all encryption and decryption operations." styleClass="view-subtitle"/>
+
+    <!-- Search -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="🔍 Filter:" styleClass="form-label"/>
+        <TextField fx:id="searchField" promptText="Search by filename, algorithm..." styleClass="form-input" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filterCombo" styleClass="form-combo" prefWidth="140"/>
+    </HBox>
+
+    <!-- Table -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="10">
+        <TableView fx:id="historyTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="colId" text="#" prefWidth="50"/>
+                <TableColumn fx:id="colOperation" text="Operation" prefWidth="100"/>
+                <TableColumn fx:id="colFile" text="File Name" prefWidth="220"/>
+                <TableColumn fx:id="colAlgorithm" text="Algorithm" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+                <TableColumn fx:id="colSize" text="Size" prefWidth="90"/>
+                <TableColumn fx:id="colTimestamp" text="Timestamp" prefWidth="160"/>
+            </columns>
+            <placeholder>
+                <Label text="No operations recorded yet." styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <Label fx:id="countLabel" text="Total records: 0" styleClass="view-subtitle"/>
+</VBox>

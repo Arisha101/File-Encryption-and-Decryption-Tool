@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.encryptiontool.controllers.KeyManagerController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="content-area">
+<content>
+<VBox spacing="20" styleClass="view-root">
+
+    <Label text="🗝 Key Management" styleClass="view-title"/>
+    <Label text="Generate, store, and manage your encryption keys securely." styleClass="view-subtitle"/>
+
+    <!-- Generate Key Form -->
+    <VBox styleClass="card" spacing="14">
+        <Label text="Generate New Key" styleClass="card-title"/>
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Key Name" styleClass="form-label"/>
+                <TextField fx:id="keyNameField" promptText="e.g. MySecretKey" styleClass="form-input"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Algorithm" styleClass="form-label"/>
+                <ComboBox fx:id="algorithmCombo" maxWidth="Infinity" styleClass="form-combo"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS" fx:id="keySizeBox">
+                <Label text="Key Size" styleClass="form-label"/>
+                <ComboBox fx:id="keySizeCombo" maxWidth="Infinity" styleClass="form-combo"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="6">
+            <Label text="Notes (optional)" styleClass="form-label"/>
+        </HBox>
+        <TextField fx:id="notesField" promptText="Optional notes about this key" styleClass="form-input"/>
+        <HBox spacing="12">
+            <Button text="⚡ Generate &amp; Save Key" styleClass="btn-primary" onAction="#generateKey"/>
+            <Label fx:id="genStatus" styleClass="status-label"/>
+        </HBox>
+    </VBox>
+
+    <!-- Key Table -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="10">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Stored Keys" styleClass="card-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🗑 Delete Selected" styleClass="btn-small-danger" onAction="#deleteKey"/>
+            <HBox minWidth="8"/>
+            <Button text="📋 Copy Key Data" styleClass="btn-small" onAction="#copyKeyData"/>
+        </HBox>
+        <TableView fx:id="keyTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colName" text="Key Name" prefWidth="160"/>
+                <TableColumn fx:id="colAlgorithm" text="Algorithm" prefWidth="100"/>
+                <TableColumn fx:id="colCreated" text="Created At" prefWidth="160"/>
+                <TableColumn fx:id="colNotes" text="Notes" prefWidth="200"/>
+            </columns>
+            <placeholder>
+                <Label text="No keys stored yet. Generate a key above." styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- Key Preview -->
+    <VBox styleClass="card" spacing="8">
+        <Label text="Key Data Preview (select a row)" styleClass="card-title"/>
+        <TextArea fx:id="keyPreview" styleClass="key-preview" editable="false" prefRowCount="3" wrapText="true"
+                  promptText="Select a key from the table above to view its data..."/>
+    </VBox>
+</VBox>
+</content>
+</ScrollPane>

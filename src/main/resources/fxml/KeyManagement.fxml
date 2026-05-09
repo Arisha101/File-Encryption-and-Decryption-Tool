@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.encryptiontool.controllers.KeyManagementController"
+      spacing="20" styleClass="view-pane">
+
+    <VBox spacing="4">
+        <Label text="🔑 Key Management" styleClass="view-title"/>
+        <Label text="Generate, store, and manage encryption keys." styleClass="view-subtitle"/>
+    </VBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+        <!-- Left: Key Table -->
+        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Stored Keys" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="searchField" promptText="Search keys…" styleClass="search-field" prefWidth="180"/>
+                <Button text="🔄 Refresh" onAction="#refreshKeys" styleClass="btn-small"/>
+            </HBox>
+
+            <TableView fx:id="keysTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="colId"      text="ID"        prefWidth="50"/>
+                    <TableColumn fx:id="colName"    text="Key Name"  prefWidth="200"/>
+                    <TableColumn fx:id="colAlgo"    text="Algorithm" prefWidth="100"/>
+                    <TableColumn fx:id="colCreated" text="Created At" prefWidth="200"/>
+                </columns>
+                <placeholder>
+                    <Label text="No keys stored yet. Generate one using the panel on the right." styleClass="table-placeholder"/>
+                </placeholder>
+            </TableView>
+
+            <HBox spacing="8">
+                <Button text="👁 View Key" onAction="#viewKey"   styleClass="btn-secondary"/>
+                <Button text="📋 Copy Key" onAction="#copyKey"   styleClass="btn-secondary"/>
+                <Button text="🗑 Delete"   onAction="#deleteKey" styleClass="btn-danger"/>
+            </HBox>
+        </VBox>
+
+        <!-- Right: Generate Panel -->
+        <VBox styleClass="card" spacing="14" minWidth="280" maxWidth="320">
+            <Label text="Generate New Key" styleClass="card-title"/>
+
+            <VBox spacing="6">
+                <Label text="Key Name:" styleClass="field-label"/>
+                <TextField fx:id="keyNameField" promptText="e.g. my-aes-key" styleClass="text-input"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Algorithm:" styleClass="field-label"/>
+                <ComboBox fx:id="algoCombo" maxWidth="Infinity" styleClass="combo-field"/>
+            </VBox>
+
+            <VBox spacing="6" fx:id="aesOptions">
+                <Label text="AES Key Size:" styleClass="field-label"/>
+                <ComboBox fx:id="keySizeCombo" maxWidth="Infinity" styleClass="combo-field"/>
+            </VBox>
+
+            <Button text="⚡ Generate Key" onAction="#generateKey" styleClass="btn-primary" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Label text="Import Existing Key" styleClass="card-title"/>
+            <VBox spacing="6">
+                <Label text="Key Name:" styleClass="field-label"/>
+                <TextField fx:id="importNameField" promptText="e.g. imported-key" styleClass="text-input"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Algorithm:" styleClass="field-label"/>
+                <ComboBox fx:id="importAlgoCombo" maxWidth="Infinity" styleClass="combo-field"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Key Data (Base64):" styleClass="field-label"/>
+                <TextArea fx:id="importKeyArea" promptText="Paste Base64 key…" prefRowCount="3" wrapText="true" styleClass="text-input"/>
+            </VBox>
+            <Button text="📥 Import Key" onAction="#importKey" styleClass="btn-secondary" maxWidth="Infinity"/>
+
+            <Label fx:id="statusLabel" text="" wrapText="true" styleClass="status-label"/>
+        </VBox>
+    </HBox>
+
+</VBox>
